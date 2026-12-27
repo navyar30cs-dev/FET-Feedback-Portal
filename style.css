@@ -1,0 +1,472 @@
+
+/* =================================
+   1. BASIC WEBSITE SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f3ff;
+    color: #252344;
+    overflow-x: hidden;
+}
+
+/* =================================
+   2. OPENING ANIMATION
+================================= */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #141e70,
+        #6a11cb,
+        #2575fc
+    );
+
+    animation: introExit 4s ease forwards;
+}
+
+.intro-content {
+    padding: 20px;
+    animation: welcomeZoom 2s ease;
+}
+
+.intro-content h1 {
+    font-size: 60px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    animation: textSlide 1.2s ease;
+}
+
+.intro-content h2 {
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.intro-content p {
+    font-size: 18px;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+/* Opening screen disappears */
+@keyframes introExit {
+    0%, 75% {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* Zoom animation */
+@keyframes welcomeZoom {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Slide animation */
+@keyframes textSlide {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* =================================
+   3. NAVIGATION BAR
+================================= */
+
+.navbar {
+    background: linear-gradient(
+        90deg,
+        #4b1ca7,
+        #2575fc
+    );
+
+    padding: 18px 0;
+    box-shadow: 0 4px 15px rgba(45, 30, 100, 0.2);
+}
+
+.navbar-brand {
+    color: white !important;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+    font-size: 16px;
+    margin-left: 15px;
+    transition: 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffe66d !important;
+    transform: translateY(-3px);
+}
+
+/* =================================
+   4. HERO / WELCOME SECTION
+================================= */
+
+.hero-section {
+    min-height: 480px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: white;
+
+    padding: 80px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #4b1ca7,
+        #6a11cb,
+        #2575fc
+    );
+
+    background-size: 200% 200%;
+    animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.hero-section h1 {
+    font-size: 50px;
+    font-weight: 800;
+    margin-bottom: 20px;
+
+    animation: textSlide 1.5s ease;
+}
+
+.hero-section p {
+    font-size: 20px;
+    max-width: 650px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+}
+
+/* =================================
+   5. MAIN BUTTON
+================================= */
+
+.main-btn {
+    display: inline-block;
+
+    padding: 15px 30px;
+
+    background: #ffe66d;
+    color: #35206e;
+
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+
+    border-radius: 30px;
+
+    transition: all 0.4s ease;
+}
+
+.main-btn:hover {
+    background: white;
+    color: #4b1ca7;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* =================================
+   6. SECTION TITLES
+================================= */
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+
+    color: #4b1ca7;
+
+    margin-bottom: 35px;
+}
+
+/* =================================
+   7. FEATURE CARDS
+================================= */
+
+.feature-card {
+    height: 100%;
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: white;
+    border-radius: 18px;
+
+    border-bottom: 5px solid #6a11cb;
+
+    box-shadow: 0 5px 20px rgba(70, 40, 150, 0.1);
+
+    transition: all 0.4s ease;
+}
+
+.feature-card h3 {
+    color: #5424ae;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.feature-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 30px rgba(70, 40, 150, 0.2);
+    border-bottom-color: #2575fc;
+}
+
+/* =================================
+   8. FEEDBACK FORM SECTION
+================================= */
+
+.feedback-section {
+    padding: 65px 15px;
+
+    background: linear-gradient(
+        135deg,
+        #e8e1ff,
+        #e3efff
+    );
+}
+
+.feedback-box {
+    max-width: 650px;
+    margin: auto;
+
+    padding: 35px;
+
+    background: white;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(70, 40, 150, 0.15);
+}
+
+.feedback-box label {
+    display: block;
+    font-weight: 600;
+    margin: 15px 0 8px;
+    color: #43218c;
+}
+
+.feedback-box input,
+.feedback-box select,
+.feedback-box textarea {
+    display: block;
+    width: 100%;
+
+    padding: 13px;
+    border: 1px solid #d5c8f5;
+    border-radius: 9px;
+
+    background: #faf9ff;
+    font-size: 15px;
+
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.feedback-box input:focus,
+.feedback-box select:focus,
+.feedback-box textarea:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 10px rgba(106, 17, 203, 0.2);
+    background: white;
+}
+
+/* =================================
+   9. SUBMIT BUTTON
+================================= */
+
+.submit-btn {
+    width: 100%;
+    margin-top: 25px;
+
+    padding: 14px;
+
+    border: none;
+    border-radius: 30px;
+
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+
+    background: linear-gradient(
+        90deg,
+        #6a11cb,
+        #2575fc
+    );
+
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(80, 40, 180, 0.3);
+}
+
+/* =================================
+   10. RECENT FEEDBACK
+================================= */
+
+#feedbackList > div {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(70, 40, 150, 0.1);
+    animation: fadeUp 0.6s ease;
+}
+
+/* =================================
+   11. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+
+    color: white;
+
+    background: linear-gradient(
+        90deg,
+        #351078,
+        #2575fc
+    );
+}
+
+footer h3 {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* =================================
+   12. GENERAL ANIMATIONS
+================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   13. MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .intro-content h1 {
+        font-size: 40px;
+    }
+
+    .intro-content h2 {
+        font-size: 20px;
+    }
+
+    .hero-section {
+        min-height: 400px;
+        padding: 60px 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 34px;
+    }
+
+    .hero-section p {
+        font-size: 16px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .feedback-box {
+        padding: 22px;
+    }
+
+    .navbar-brand {
+        font-size: 21px;
+    }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
