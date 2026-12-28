@@ -167,7 +167,7 @@ body {
     );
 
     background-size: 200% 200%;
-    animation:{ gradientMove 8s ease infinite;
+    animation: gradientMove 8s ease infinite;
 }
 
 @keyframes gradientMove {
