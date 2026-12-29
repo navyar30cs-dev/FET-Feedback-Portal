@@ -471,3 +471,12 @@ footer h3 {
         scroll-behavior: auto !important;
     }
 }
+.navbar{
+   display:flex !important;
+   visibility: visible !important;
+   position: relative;
+   z-index: 1000:
+}
+.navbar .collapse {
+   visibility: visible !important;
+}
